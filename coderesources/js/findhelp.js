@@ -167,7 +167,7 @@
       ...(L.tags || []).map(x => `<span class="fh-tag">${esc(x)}</span>`)].join('');
     const tel = p => p.replace(/[^0-9]/g, '');
     const acts = [
-      r.phone ? `<a class="fh-btn call" href="tel:${tel(r.phone)}" aria-label="${t.call} ${r.phone}">${svg('phone', 16)}${t.call} ${r.phone}</a>` : '',
+      r.phone ? `<a class="fh-btn call" href="tel:${tel(r.phone)}${r.phoneExt ? ',' + r.phoneExt : ''}" aria-label="${t.call} ${r.phone}${r.phoneExt ? ' ext. ' + r.phoneExt : ''}">${svg('phone', 16)}${t.call} ${r.phone}</a>` : '',
       r.addr ? `<a class="fh-btn web" href="${mapUrl(r.addr[0])}" target="_blank" rel="noopener" aria-label="${t.mapAria}">${svg('pin', 16)}${t.map}</a>` : '',
       r.web ? `<a class="fh-btn web" href="${r.web}" target="_blank" rel="noopener">${svg('web', 15)}${t.website}</a>` : '',
       r.flyer ? `<a class="fh-btn web" href="${flyerUrl(r)}" target="_blank" rel="noopener">${svg('flyer', 16)}${t.flyer}</a>` : '',
@@ -240,7 +240,7 @@
 
   function copyText(r) {
     const t = T(), L = r[lang] || r.en;
-    return [L.title + ' (' + FH_ORGS[r.org].name + ')', r.phone && '☎ ' + r.phone, r.text && t.textLbl + ': ' + r.text,
+    return [L.title + ' (' + FH_ORGS[r.org].name + ')', r.phone && '☎ ' + r.phone + (r.phoneExt ? ' ext. ' + r.phoneExt : ''), r.text && t.textLbl + ': ' + r.text,
       r.addr && r.addr.join(' / '), L.when && t.when + ': ' + L.when, L.bring && t.bring + ': ' + L.bring, r.web, r.email]
       .filter(Boolean).join('\n');
   }
